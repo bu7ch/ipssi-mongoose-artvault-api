@@ -2,6 +2,9 @@ import express from 'express';
 import dotenv from 'dotenv';
 import chalk from 'chalk';
 import connectDB from './config/database.js';
+import artistRoutes from './routes/artists.js';
+import artworkRoutes from './routes/artworks.js';
+import statsRoutes from './routes/stats.js';
 
 
 dotenv.config();
@@ -11,7 +14,9 @@ const app = express();
 app.use(express.json());
 
 // Routes
-
+app.use('/api/artists', artistRoutes);
+app.use('/api/artworks', artworkRoutes);
+app.use('/api/stats', statsRoutes);
 
 // Route 404
 app.use('*', (req, res) => {
