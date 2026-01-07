@@ -39,5 +39,10 @@ const artworkSchema = new mongoose.Schema({
   timestamps: { createdAt: true, updatedAt: false }
 });
 
+// Index composé pour les statistiques
+artworkSchema.index({ technique: 1, vendue: 1 });
+artworkSchema.index({ artist: 1, miseEnReserveLe: 1 });
+
+// Appliquer le plugin
 
 export const Artwork = mongoose.model('Artwork', artworkSchema);

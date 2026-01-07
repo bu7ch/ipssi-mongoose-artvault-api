@@ -41,6 +41,29 @@ const artistSchema = new mongoose.Schema({
   toObject: { virtuals: true }
 });
 
+// Index unique sur nom pour les artistes en exposition
+artistSchema.index({ nom: 1 }, { 
+  unique: true, 
+  partialFilterExpression: { miseEnReserveLe: null } 
+});
 
+// Virtual pour compter les œuvres en exposition
+artistSchema.virtual('artworksCount', {
+  ref: 'Artwork',
+  localField: '_id',
+  foreignField: 'artist',
+  count: true,
+  match: { miseEnReserveLe: null }
+});
+
+// Virtual pour la valeur totale des œuvres
+artistSchema.virtual('artworksValue', {
+  ref: 'Artwork',
+  localField: '_id',
+  foreignField: 'artist',
+  match: { miseEnReserveLe: null, vendue: false }
+});
+
+// Appliquer le plugin
 
 export const Artist = mongoose.model('Artist', artistSchema);
